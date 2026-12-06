@@ -36,10 +36,9 @@ function NavbarCustomize() {
   };
 
   return (
-    <div>
-      {" "}
-      <Container className="mt-4">
-        <div className="mb-4 px-2">
+    <div className="py-3 px-2">
+      <Container>
+        <div className="mb-3">
           <Button
             variant={"primary"}
             className="go-back-btn"
@@ -47,10 +46,11 @@ function NavbarCustomize() {
               setNavSettings(false);
             }}
           >
-            <IoMdArrowBack size={18} /> &nbsp;&nbsp;Back
+            <IoMdArrowBack size={17} /> &nbsp;Back
           </Button>
         </div>
-        <div className="mb-4 px-2">
+        <div className="inspector-section-card">
+          <span className="inspector-section-title">Brand Logo</span>
           <UploadImageComp
             preview={true}
             label="Upload Logo"
@@ -63,13 +63,13 @@ function NavbarCustomize() {
               });
             }}
           />
-
-          <hr className="mt-5" />
         </div>
-        <Container className="mb-2">
+
+        <div className="inspector-section-card">
+          <span className="inspector-section-title">Layout &amp; Behavior</span>
           <Row>
             <Col lg={12} md={12} sm={12} xs={12}>
-              <div className="customize-checkbox mb-4">
+              <div className="customize-checkbox mb-3">
                 <div className="d-flex align-items-center">
                   <input
                     type="checkbox"
@@ -87,10 +87,8 @@ function NavbarCustomize() {
               </div>
             </Col>
           </Row>
-        </Container>
 
-        <Container className="mb-4">
-          <Row>
+          <Row className="g-3">
             <Col lg={6} md={6} sm={12} xs={12}>
               <div className="customize-prop-sec">
                 <label className="mb-2">Logo Height</label>
@@ -220,10 +218,10 @@ function NavbarCustomize() {
               </div>
             </Col>
           </Row>
-          <hr className="mt-5" />
-        </Container>
+        </div>
 
-        <Container className="mt-5">
+        <div className="inspector-section-card">
+          <span className="inspector-section-title">Colors</span>
           <Row>
             <Col lg={6} md={6}>
               <Row>
@@ -502,8 +500,7 @@ function NavbarCustomize() {
               </Row>
             </Col>
           </Row>
-          <hr className="mt-5" />
-        </Container>
+        </div>
         <AddMenuContent />
       </Container>
     </div>

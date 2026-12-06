@@ -58,17 +58,21 @@ const Register = () => {
 
   return (
     <div className="login-sec">
-      <Row className="row-sec">
+      <Row className="row-sec g-0">
         <Col lg={6} md={6}>
           <div className="left-panel">
             <div className="inner-left-sec">
-              <h3>Sign Up</h3>
+              <div className="auth-brand-pill">Wy Webb</div>
+              <h3>Create your account</h3>
+              <p className="auth-subtitle">
+                Start building responsive pages and email templates in minutes.
+              </p>
               <InputField
                 label={"Full Name"}
                 name={"full_name"}
                 placeholder={"Enter full name"}
                 required
-                startIcon={<FaRegUserCircle size={19} />}
+                startIcon={<FaRegUserCircle size={18} />}
                 value={registerDetails?.full_name}
                 setValue={setRegisterDetails}
                 errorProps={{ errors, setErrors }}
@@ -81,7 +85,7 @@ const Register = () => {
                 placeholder={"Enter email"}
                 required
                 value={registerDetails?.email}
-                startIcon={<FiMail size={19} />}
+                startIcon={<FiMail size={18} />}
                 setValue={setRegisterDetails}
                 errorProps={{ errors, setErrors }}
                 validationSchema={RegisterSchema.fields}
@@ -93,7 +97,7 @@ const Register = () => {
                 placeholder={"Enter password"}
                 required
                 passwordBtn
-                startIcon={<MdLockOutline size={22} />}
+                startIcon={<MdLockOutline size={20} />}
                 value={registerDetails?.password}
                 setValue={setRegisterDetails}
                 errorProps={{ errors, setErrors }}
@@ -117,23 +121,34 @@ const Register = () => {
                   Create Account
                 </Button>
                 <p className="mb-0">
-                  Already registered user?{" "}
-                  <Link href={"/login"}>Click here</Link>
+                  Already have an account?{" "}
+                  <Link href={"/login"}>Sign in</Link>
                 </p>
               </div>
             </div>
           </div>
         </Col>
-        <Col lg={6} md={6}>
+        <Col lg={6} md={6} className="d-none d-md-block">
           <div className="logo-sec">
-            {" "}
-            <Image
-              src={loginBg}
-              height={550}
-              width={550}
-              quality={90}
-              alt="low-code-img"
-            />
+            <div className="logo-sec-content">
+              <div className="logo-sec-badge">Wy Webb Studio</div>
+              <h2 className="logo-sec-title">
+                Your visual workspace awaits
+              </h2>
+              <p className="logo-sec-desc">
+                Compose reusable components, customize styles visually, and
+                publish directly to the web.
+              </p>
+              <div className="logo-sec-img-card">
+                <Image
+                  src={loginBg}
+                  height={360}
+                  width={360}
+                  quality={90}
+                  alt="low-code-img"
+                />
+              </div>
+            </div>
           </div>
         </Col>
       </Row>

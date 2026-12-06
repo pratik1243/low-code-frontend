@@ -262,7 +262,7 @@ const FormCreate = () => {
 
   const isPageItem = pageData?.page_item || data?.page_item;
   const notPageItem = !pageData?.page_item || !data?.page_item;
-  const publishedLink = `https://low-code-frontend-pi.vercel.app/web-page/${data?.page_route}`;
+  const publishedLink = `http://localhost:3000/web-page/${data?.page_route}`;
 
   return (
     <div className="mx-4 mt-4 element-create-sec">
@@ -323,13 +323,10 @@ const FormCreate = () => {
           publishedLink,
         }}
       >
-        <Row>
-          <Col lg={12} md={12} sm={12} xs={12} className="mb-3">
-            <Row className="align-items-center">
-              <Col lg={4} md={4} sm={12} xs={12}>
-                <h4>{pageData?.page_name || data?.page_name}</h4>
-              </Col>
-              <Col lg={1} md={1} sm={12} xs={12}>
+        <div className="builder-topbar">
+          <Row className="align-items-center g-2">
+            <Col lg={4} md={4} sm={12} xs={12}>
+              <div className="d-flex align-items-center gap-3 flex-wrap">
                 <div className="publish-btn-sec">
                   <button
                     onClick={() => {
@@ -338,72 +335,93 @@ const FormCreate = () => {
                     }}
                   >
                     <span>
-                      {" "}
-                      <IoMdArrowBack size={18} />{" "}
-                    </span>{" "}
+                      <IoMdArrowBack size={17} />
+                    </span>
                     Back
                   </button>
                 </div>
-              </Col>
-              <Col lg={5} md={5} sm={12} xs={12}>
-                <div className="publish-btn-sec d-flex align-items-center">
-                  <Select
-                    isClearable
-                    isDisabled={isPageItem}
-                    placeholder={"Select Screen Size"}
-                    options={responsiveScreenSizes}
-                    onChange={(data) => {
-                      onScreenSizeChange(data);
-                    }}
-                  />
-                  <button
-                    className="web-settings-btn"
-                    disabled={isPageItem}
-                    onClick={() => {
-                      if (notPageItem) {
-                        setOpenSettingModel(true);
-                      }
-                    }}
-                  >
-                    <span>
-                      {" "}
-                      <IoSettingsOutline size={18} />{" "}
-                    </span>{" "}
-                    Settings
-                  </button>
-                  <button
-                    className="web-settings-btn"
-                    onClick={() => setOpenPreview(true)}
-                    disabled={forms[breakPoint]?.length == 0 || isPageItem}
-                  >
-                    <LuEye size={18} /> Preview
-                  </button>
-                </div>
-              </Col>
+                <h4 className="builder-page-title">
+                  <span>{pageData?.page_name || data?.page_name || "Untitled Page"}</span>
+                  <span className="builder-type-pill">
+                    {isPageItem ? "Page Item" : "Page"}
+                  </span>
+                </h4>
+              </div>
+            </Col>
 
-              <Col lg={2} md={2} sm={12} xs={12}>
-                <div className="publish-btn-sec">
-                  <button
-                    className="w-100"
-                    onClick={() => {
-                      savePage(params.id !== "create");
-                    }}
-                  >
-                    <span>
-                      {" "}
-                      <IoSaveOutline size={17} />{" "}
-                    </span>{" "}
-                    Publish Changes
-                  </button>
-                </div>
-              </Col>
-            </Row>
-          </Col>
+            <Col lg={6} md={5} sm={12} xs={12}>
+              <div className="publish-btn-sec d-flex align-items-center justify-content-md-end gap-2">
+                <Select
+                  isClearable
+                  isDisabled={isPageItem}
+                  placeholder={"Select Screen Size"}
+                  options={responsiveScreenSizes}
+                  styles={{
+                    control: (provided, state) => ({
+                      ...provided,
+                      minHeight: "38px",
+                      borderRadius: "9px",
+                      borderColor: state.isFocused ? "#0d9488" : "#e2e8f0",
+                      boxShadow: state.isFocused
+                        ? "0 0 0 3px rgba(13, 148, 136, 0.2)"
+                        : "none",
+                      fontSize: "13.5px",
+                      "&:hover": {
+                        borderColor: "#0d9488",
+                      },
+                    }),
+                  }}
+                  onChange={(data) => {
+                    onScreenSizeChange(data);
+                  }}
+                />
+                <button
+                  className="web-settings-btn"
+                  disabled={isPageItem}
+                  onClick={() => {
+                    if (notPageItem) {
+                      setOpenSettingModel(true);
+                    }
+                  }}
+                >
+                  <span>
+                    <IoSettingsOutline size={17} />
+                  </span>
+                  Settings
+                </button>
+                <button
+                  className="web-settings-btn"
+                  onClick={() => setOpenPreview(true)}
+                  disabled={forms[breakPoint]?.length == 0 || isPageItem}
+                >
+                  <LuEye size={17} /> Preview
+                </button>
+              </div>
+            </Col>
 
-          <Col lg={10} md={10} sm={12} xs={12}>
+            <Col lg={2} md={3} sm={12} xs={12}>
+              <div className="publish-btn-sec">
+                <button
+                  className="w-100 primary-studio-btn"
+                  onClick={() => {
+                    savePage(params.id !== "create");
+                  }}
+                >
+                  <span>
+                    <IoSaveOutline size={16} />
+                  </span>
+                  Publish Changes
+                </button>
+              </div>
+            </Col>
+          </Row>
+        </div>
+
+        <Row className="g-3">
+          <Col lg={10} md={8} sm={12} xs={12}>
             <FormTemplate />
           </Col>
-          <Col lg={2} md={2} sm={12} xs={12}>
+          <Col lg={2} md={4} sm={12} xs={12}>
             <FieldSection />
           </Col>
         </Row>

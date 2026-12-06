@@ -146,8 +146,11 @@ const FormTemplate = () => {
   return (
     <div className={`main-div scrollable position-relative`}>
       <div className="d-flex align-items-center justify-content-between data-prop-sec">
-        <div>
-          <p>Resize element columns to fit items in row</p>
+        <div className="d-flex align-items-center gap-2">
+          <span className="builder-type-pill">{breakPoint}</span>
+          <p className="mb-0">
+            Drag blocks to reorder &nbsp;&bull;&nbsp; Resize right edge to fit columns
+          </p>
         </div>
         <div className="d-flex align-items-center">
           <div
@@ -159,7 +162,7 @@ const FormTemplate = () => {
               placement="top"
               overlay={(props) => renderTooltip("Paste", props)}
             >
-              <MdContentPaste size={18} />
+              <MdContentPaste size={17} />
             </OverlayTrigger>
           </div>
           <div
@@ -171,7 +174,7 @@ const FormTemplate = () => {
               placement="top"
               overlay={(props) => renderTooltip("Clear All", props)}
             >
-              <MdDeleteOutline size={21} />
+              <MdDeleteOutline size={19} />
             </OverlayTrigger>
           </div>
           <div
@@ -183,16 +186,17 @@ const FormTemplate = () => {
               placement="top"
               overlay={(props) => renderTooltip(copyText, props)}
             >
-              <MdContentCopy size={18} />
+              <MdContentCopy size={17} />
             </OverlayTrigger>
           </div>
         </div>
       </div>
       {forms[breakPoint] && forms[breakPoint]?.length == 0 && (
-        <div className="pt-4 pb-2 text-center">
-          <Image src={emptyImg} height={130} width={130} alt="menu-empty" />
-          <div className="no-menus-txt fs-5 text-dark">
-            Click on elements to add...
+        <div className="empty-canvas-card">
+          <Image src={emptyImg} height={115} width={115} alt="menu-empty" />
+          <h6 className="mt-3 mb-1 fw-medium text-dark">Your canvas is empty</h6>
+          <div className="no-menus-txt">
+            Click any component on the right panel to add it here.
           </div>
         </div>
       )}

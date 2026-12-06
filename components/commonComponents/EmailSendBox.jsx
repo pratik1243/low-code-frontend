@@ -45,7 +45,7 @@ function EmailSendBox({ onCustomizeElement, currentField }) {
       <Row>
         <Col lg={6} md={6} sm={12} xs={12}>
           <div className="customize-prop-sec mt-2">
-            <label className="mb-2 fs-6">Sender Email</label>
+            <label className="mb-2">Sender Email</label>
             <input
               type="text"
               value={emailSendProps?.sender_email || ""}
@@ -58,7 +58,7 @@ function EmailSendBox({ onCustomizeElement, currentField }) {
         </Col>
         <Col lg={6} md={6} sm={12} xs={12}>
           <div className="customize-prop-sec mt-2">
-            <label className="mb-2 fs-6">Receiver Email</label>
+            <label className="mb-2">Receiver Email</label>
             <input
               type="text"
               value={emailSendProps?.receiver_email || ""}
@@ -71,7 +71,7 @@ function EmailSendBox({ onCustomizeElement, currentField }) {
         </Col>
         <Col lg={6} md={6} sm={12} xs={12}>
           <div className="customize-prop-sec mt-2">
-            <label className="mb-2 fs-6">Email Title</label>
+            <label className="mb-2">Email Title</label>
             <input
               type="text"
               value={emailSendProps?.title || ""}
@@ -84,7 +84,7 @@ function EmailSendBox({ onCustomizeElement, currentField }) {
         </Col>
         <Col lg={6} md={6} sm={12} xs={12}>
           <div className="customize-prop-sec mt-2">
-            <label className="mb-2 fs-6">Subject</label>
+            <label className="mb-2">Subject</label>
             <input
               type="text"
               value={emailSendProps?.subject || ""}
@@ -98,7 +98,7 @@ function EmailSendBox({ onCustomizeElement, currentField }) {
 
         <Col lg={12} md={12} sm={12} xs={12}>
           <div className="customize-prop-sec mt-2">
-            <label className="mb-2 fs-6">Email Template</label>
+            <label className="mb-2">Email Template</label>
             <Select
               placeholder={"Select template"}
               isClearable

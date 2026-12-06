@@ -21,7 +21,7 @@ const IconProps = ({ onCustomizeElement, currentField }) => {
               />
             </Col>
 
-            <Col lg={2} md={2}>
+            <Col lg={3} md={3}>
               <Button
                 variant={"primary"}
                 size="sm"

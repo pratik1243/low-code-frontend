@@ -9,7 +9,7 @@ import { Providers } from "../../redux/provider/Providers";
 import { Nunito_Sans } from "next/font/google";
 
 const nunito = Nunito_Sans({
-  weight: "500",
+  weight: ["500"],
   subsets: ["cyrillic"],
 });
 

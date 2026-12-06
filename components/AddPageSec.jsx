@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Modal } from "react-bootstrap";
+import { Button, Col, Modal, Row } from "react-bootstrap";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setPageCreateDetails } from "../redux/slices/pageCreateSlice";
@@ -37,15 +37,15 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
   };
 
   return (
-    <Modal show={show} onHide={handleClose} size={"lg"}>
+    <Modal show={show} onHide={handleClose} size={"lg"} centered>
       <Modal.Header closeButton>
         <Modal.Title className="fs-5">
           Create Page {formData.page_item && "Item"}
         </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body className="p-4">
         <div className="page-create-sec">
-          <div>
+          <div className="mb-3">
             <label>
               Page Name <span className="text-danger">*</span>
             </label>
@@ -57,8 +57,8 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
             />
           </div>
           {!formData.page_item && (
-            <>
-              <div className="mt-4">
+            <Row className="g-3 mt-1">
+              <Col md={6}>
                 <label>
                   Base Page Route <span className="text-danger">*</span>
                 </label>
@@ -68,8 +68,8 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
                   placeholder="Enter base route"
                   onChange={(e) => formChange(e)}
                 />
-              </div>
-              <div className="mt-4">
+              </Col>
+              <Col md={6}>
                 <label>
                   Page Route <span className="text-danger">*</span>
                 </label>
@@ -79,11 +79,11 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
                   placeholder="Enter page route"
                   onChange={(e) => formChange(e)}
                 />
-              </div>
-            </>
+              </Col>
+            </Row>
           )}
 
-          <div className="mt-4">
+          <div className="mt-3 p-3 rounded-3 border bg-light">
             <div className="d-flex check-box">
               <input
                 type="checkbox"
@@ -92,7 +92,7 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
                 onChange={(e) => formChange(e)}
               />
               <label htmlFor="is-page-item" className="mb-0">
-                Create as page item
+                Create as reusable page item (for cards, sliders, or sections)
               </label>
             </div>
           </div>

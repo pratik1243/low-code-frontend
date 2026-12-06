@@ -57,31 +57,37 @@ const InputField = ({
   };
 
   return (
-    <div className={`input-field ${marginBottom ? "mb-3" : ""} float-label`}>
-      <label htmlFor={name}>{label} {required && <span className="required">*</span>}</label>
-      <input
-        type={passwordBtn ? (showPassword ? "text" : "password") : type}
-        id={name}
-        autoComplete="off"
-        value={value}
-        name={name}
-        placeholder={placeholder}
-        required={required}
-        onChange={(e) => onFieldChange(e)}
-      />
-      {startIcon && <div className="start-input-icon">{startIcon}</div>}
-      {passwordBtn && (
-        <div
-          role="button"
-          className="password-btn"
-          onClick={() => setShowPassword(!showPassword)}
-        >
-          {showPassword ? <FaEyeSlash /> : <FaEye />}
-        </div>
-      )}
+    <div className={`input-field ${marginBottom ? "mb-3" : ""}`}>
+      <label htmlFor={name}>
+        {label} {required && <span className="required">*</span>}
+      </label>
+      <div className="input-control-wrap">
+        <input
+          type={passwordBtn ? (showPassword ? "text" : "password") : type}
+          id={name}
+          autoComplete="off"
+          value={value}
+          name={name}
+          placeholder={placeholder}
+          required={required}
+          onChange={(e) => onFieldChange(e)}
+        />
+        {startIcon && <div className="start-input-icon">{startIcon}</div>}
+        {passwordBtn && (
+          <div
+            role="button"
+            className="password-btn"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </div>
+        )}
+      </div>
       {errorProps?.errors[name] && (
-        <span className="error-message">
-          &nbsp;{errorProps?.errors[name]?.optional ? errorProps?.errors[name].message : errorProps?.errors[name]}
+        <span className="error-message mt-1">
+          {errorProps?.errors[name]?.optional
+            ? errorProps?.errors[name].message
+            : errorProps?.errors[name]}
         </span>
       )}
     </div>

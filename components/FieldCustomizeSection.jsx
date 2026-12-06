@@ -31,6 +31,7 @@ const FieldCustomizeSection = () => {
     <Offcanvas
       show={showCurrentElement}
       onHide={handleClose}
+      placement="end"
       className="field-sec-customize-panel"
     >
       <Offcanvas.Header closeButton>

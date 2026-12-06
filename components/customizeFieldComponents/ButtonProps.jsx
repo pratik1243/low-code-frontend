@@ -155,7 +155,7 @@ const ButtonProps = ({ onCustomizeElement, currentField }) => {
           </Col>
           <Col lg={6} md={6} sm={12} xs={12}>
             <div className="customize-prop-sec mt-4">
-              <label className="mb-2 fs-6">Border Radius</label>
+              <label className="mb-2">Border Radius</label>
               <input
                 type="number"
                 className="customize-input"
@@ -255,7 +255,7 @@ const ButtonProps = ({ onCustomizeElement, currentField }) => {
 
       <Col lg={12} md={12} sm={12} xs={12}>
         <div className="mt-4">
-          <label className="fw-bold mb-3">Button Actions</label>
+          <span className="inspector-section-title">Button Actions</span>
         </div>
       </Col>
 

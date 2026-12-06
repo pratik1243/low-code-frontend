@@ -112,7 +112,7 @@ const ImageProps = ({ currentField, onCustomizeElement }) => {
       {!["card_box", "container"].includes(currentField?.type) && (
         <Col lg={12} md={12} sm={12} xs={12}>
           <Row className="mt-4">
-            <label className="mb-3 fw-bold">Image Size</label>
+            <span className="inspector-section-title">Image Size</span>
             <Col lg={6} md={6} sm={12} xs={12}>
               <div className="customize-prop-sec">
                 <label>Height</label>

@@ -38,7 +38,7 @@ const PreviewContent = () => {
             });
           }}
         >
-          <LuLink /> &nbsp;&nbsp;Published Link
+          <LuLink /> &nbsp;&nbsp;Copy Published Link
         </div>
         <Modal.Title>
           <div className="preview-tab-sec">
@@ -46,13 +46,13 @@ const PreviewContent = () => {
               className={`btn ${previewType == "web" ? "active" : ""}`}
               onClick={() => setPreviewType("web")}
             >
-              <MdOutlineDesktopWindows size={17} /> &nbsp;&nbsp;Web View
+              <MdOutlineDesktopWindows size={16} /> &nbsp;Desktop
             </button>
             <button
               className={`btn ${previewType == "mobile" ? "active" : ""}`}
               onClick={() => setPreviewType("mobile")}
             >
-              <FaMobileAlt size={17} /> &nbsp;&nbsp;Mobile View
+              <FaMobileAlt size={15} /> &nbsp;Mobile
             </button>
           </div>
         </Modal.Title>

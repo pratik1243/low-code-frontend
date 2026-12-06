@@ -65,6 +65,12 @@ const CustomizeField = ({
 
   return (
     <div className="customize-email-template">
+      <div className="field-palette-header">
+        <span className="field-palette-title">Inspector</span>
+        {currentField?.type && (
+          <span className="builder-type-pill">{currentField.type}</span>
+        )}
+      </div>
       <Row>
         <Col lg={12} md={12} sm={12} xs={12}>
           <div className="customize-prop-sec">
@@ -292,6 +298,7 @@ const CustomizeField = ({
 
       <Offcanvas
         show={showImageBox}
+        placement="end"
         onHide={() => {
           setShowImageBox(false);
         }}

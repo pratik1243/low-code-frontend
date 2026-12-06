@@ -214,33 +214,20 @@ const PropsRender = ({ open }) => {
       ) : (
         <>
           {!["divider", "image", "icon"].includes(currentField?.type) && (
-            <>
-              <label className="fw-bold">Set Width</label>
-              <div className="width-customize-sec mb-4 mt-3">
+            <div className="inspector-section-card">
+              <span className="inspector-section-title">Layout &amp; Sizing</span>
+              <div className="width-customize-sec">
                 <Row>
-                  {/* <Col lg={6} md={6} sm={12} xs={12}>
-                    <label>Column Width ({currentField?.column_width}%)</label>
-                    <input
-                      type="range"
-                      value={currentField?.column_width || ""}
-                      min={0}
-                      max={100}
-                      onChange={(e) => {
-                        onCustomizeElement(e, "column_width", "input", forms);
-                      }}
-                    />
-                  </Col> */}
-
-                  <Col lg={6} md={6} sm={12} xs={12}>
-                    <label>
-                      {currentField?.type?.split("_").join(" ")} Width (
-                      {currentField?.props?.width}%)
+                  <Col lg={12} md={12} sm={12} xs={12}>
+                    <label className="d-flex justify-content-between align-items-center mb-2">
+                      <span>{currentField?.type?.split("_").join(" ")} Width</span>
+                      <span className="builder-type-pill">{currentField?.props?.width}%</span>
                     </label>
                     <input
                       type={"range"}
                       min={0}
                       max={100}
-                      className="mb-4"
+                      className="form-range mb-0"
                       value={currentField?.props?.width || ""}
                       onChange={(e) => {
                         onCustomizeElement(e, "width", "input", forms);
@@ -248,16 +235,14 @@ const PropsRender = ({ open }) => {
                     />
                   </Col>
                 </Row>
-
-                <hr />
               </div>
-            </>
+            </div>
           )}
 
-          <div className="mt-4">
-            <label className="mb-3 fw-bold">
-              Set {currentField?.type.split("_").join(" ")} Properties
-            </label>
+          <div className="inspector-section-card">
+            <span className="inspector-section-title">
+              {currentField?.type.split("_").join(" ")} Properties
+            </span>
 
             <div className="customize-checkbox">
               <Row>
@@ -523,7 +508,7 @@ const PropsRender = ({ open }) => {
                 )}
 
                 {["button", "icon"].includes(currentField?.type) && (
-                  <Col lg={2} md={2} sm={12} xs={12}>
+                  <Col lg={3} md={3} sm={12} xs={12}>
                     <Button
                       className={`add-icon-btn mt-2 mb-3`}
                       onClick={() => {
@@ -649,27 +634,25 @@ const PropsRender = ({ open }) => {
                 )}
               </Row>
             </div>
-
-            {currentField?.type !== "divider" && (
-              <>
-                <hr className="mt-3" />
-                <SpacingProps
-                  onCustomizeElement={onCustomizeElement}
-                  currentField={currentField}
-                />
-              </>
-            )}
-
-            {currentField?.type !== "card_box" && (
-              <>
-                <hr className="mt-3" />
-                <AnimationProps
-                  onCustomizeElement={onCustomizeElement}
-                  currentField={currentField}
-                />
-              </>
-            )}
           </div>
+
+          {currentField?.type !== "divider" && (
+            <div className="inspector-section-card">
+              <SpacingProps
+                onCustomizeElement={onCustomizeElement}
+                currentField={currentField}
+              />
+            </div>
+          )}
+
+          {currentField?.type !== "card_box" && (
+            <div className="inspector-section-card mb-0">
+              <AnimationProps
+                onCustomizeElement={onCustomizeElement}
+                currentField={currentField}
+              />
+            </div>
+          )}
         </>
       )}
 

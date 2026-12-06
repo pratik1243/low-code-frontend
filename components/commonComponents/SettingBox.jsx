@@ -81,6 +81,7 @@ function SettingBox() {
   return (
     <Offcanvas
       show={openSettingModel}
+      placement="end"
       className="setting-box"
       onHide={() => {
         setFontModal(false);
@@ -108,10 +109,11 @@ function SettingBox() {
         ) : navSettings ? (
           <NavbarCustomize />
         ) : (
-          <Container className="mt-3">
-            <div className="p-2">
-              <div className="mb-4">
-                <Row>
+          <Container className="py-3 px-3">
+            <div className="inspector-section-card">
+              <span className="inspector-section-title">Appearance</span>
+              <div className="mb-3">
+                <Row className="align-items-center">
                   <Col lg={9} md={9}>
                     <label className="mb-2">Page Background Color</label>
                     <input
@@ -138,7 +140,7 @@ function SettingBox() {
                   </Col>
                 </Row>
               </div>
-              <div className="mb-4">
+              <div className="mb-3">
                 <div className="customize-prop-sec">
                   <label className="mb-2">Fields Varaint</label>
                   <Select
@@ -153,8 +155,8 @@ function SettingBox() {
                   />
                 </div>
               </div>
-              <div className="mb-4">
-                <div className="customize-prop-sec">
+              <div className="mb-1">
+                <div className="customize-prop-sec mb-0">
                   <label className="mb-2">OnScroll Animation</label>
                   <Select
                     isClearable
@@ -167,7 +169,11 @@ function SettingBox() {
                   />
                 </div>
               </div>
-              <Row>
+            </div>
+
+            <div className="inspector-section-card mb-0">
+              <span className="inspector-section-title">Typography &amp; Navigation</span>
+              <Row className="g-2">
                 <Col lg={6} md={6}>
                   <button
                     className="font-select-btn w-100"
@@ -186,7 +192,7 @@ function SettingBox() {
                       setNavSettings(true);
                     }}
                   >
-                   <TbLayoutNavbarCollapse size={18} />&nbsp;Navbar Customization
+                   <TbLayoutNavbarCollapse size={18} /> Navbar Customization
                   </button>
                 </Col>
               </Row>

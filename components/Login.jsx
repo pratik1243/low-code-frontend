@@ -57,29 +57,44 @@ const Login = () => {
 
   return (
     <div className="login-sec">
-      <Row>
-        <Col lg={6} md={6}>
+      <Row className="g-0">
+        <Col lg={6} md={6} className="d-none d-md-block">
           <div className="logo-sec">
-            {" "}
-            <Image
-              src={loginBg}
-              height={550}
-              width={550}
-              quality={90}
-              alt="low-code-img"
-            />
+            <div className="logo-sec-content">
+              <div className="logo-sec-badge">Wy Webb Studio</div>
+              <h2 className="logo-sec-title">
+                Build &amp; ship responsive pages visually
+              </h2>
+              <p className="logo-sec-desc">
+                Design landing pages, forms, and email templates with real-time
+                responsive breakpoints and instant publishing.
+              </p>
+              <div className="logo-sec-img-card">
+                <Image
+                  src={loginBg}
+                  height={360}
+                  width={360}
+                  quality={90}
+                  alt="low-code-img"
+                />
+              </div>
+            </div>
           </div>
         </Col>
         <Col lg={6} md={6}>
           <div className="left-panel">
             <div className="inner-left-sec">
-              <h3>Log In</h3>
+              <div className="auth-brand-pill">Wy Webb</div>
+              <h3>Welcome back</h3>
+              <p className="auth-subtitle">
+                Sign in to your workspace to manage pages and templates.
+              </p>
               <InputField
                 label={"Email Id"}
                 name={"email"}
                 placeholder={"Enter email"}
                 required
-                startIcon={<FiMail size={19} />}
+                startIcon={<FiMail size={18} />}
                 value={loginDetails?.email}
                 setValue={setLoginDetails}
                 errorProps={{ errors, setErrors }}
@@ -91,7 +106,7 @@ const Login = () => {
                 placeholder={"Enter password"}
                 required
                 passwordBtn
-                startIcon={<MdLockOutline size={22} />}
+                startIcon={<MdLockOutline size={20} />}
                 value={loginDetails?.password}
                 setValue={setLoginDetails}
                 errorProps={{ errors, setErrors }}
@@ -114,8 +129,8 @@ const Login = () => {
                   Continue
                 </Button>
                 <p className="mb-0">
-                  Haven't created account yet?{" "}
-                  <Link href={"/register"}>Click here</Link>
+                  Haven&apos;t created an account yet?{" "}
+                  <Link href={"/register"}>Create an account</Link>
                 </p>
               </div>
             </div>

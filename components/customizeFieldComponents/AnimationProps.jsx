@@ -16,8 +16,8 @@ const AnimationProps = ({ onCustomizeElement, currentField }) => {
   }, []);
 
   return (
-    <div className="mt-4">
-      <label className="mb-3 fw-bold">Set Animations</label>
+    <div>
+      <span className="inspector-section-title">Animations</span>
 
       <Row>
         <Col lg={6} md={6} sm={12} xs={12}>

@@ -144,7 +144,7 @@ const ElementActions = ({
               placement="top"
               overlay={(props) => renderTooltip("Customize", props)}
             >
-              <TbSettings size={21} />
+              <TbSettings size={17} />
             </OverlayTrigger>
           </div>
           {data?.type == "container" && (
@@ -158,7 +158,7 @@ const ElementActions = ({
                 placement="top"
                 overlay={(props) => renderTooltip("Paste", props)}
               >
-                <MdContentPaste size={18} />
+                <MdContentPaste size={15} />
               </OverlayTrigger>
             </div>
           )}
@@ -167,7 +167,7 @@ const ElementActions = ({
               placement="top"
               overlay={(props) => renderTooltip("Duplicate", props)}
             >
-              <HiOutlineDocumentDuplicate size={19.5} />
+              <HiOutlineDocumentDuplicate size={16} />
             </OverlayTrigger>
           </div>
           <div role="button" onClick={deleteFunction}>
@@ -175,7 +175,7 @@ const ElementActions = ({
               placement="top"
               overlay={(props) => renderTooltip("Delete", props)}
             >
-              <MdDeleteOutline size={21} />
+              <MdDeleteOutline size={17} />
             </OverlayTrigger>
           </div>
           <div role="button" onClick={copyFunction}>
@@ -183,7 +183,7 @@ const ElementActions = ({
               placement="top"
               overlay={(props) => renderTooltip(copyText, props)}
             >
-              <MdContentCopy size={18} />
+              <MdContentCopy size={15} />
             </OverlayTrigger>
           </div>
         </>

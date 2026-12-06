@@ -21,6 +21,23 @@ import Image from "next/image";
 import { RiExternalLinkLine } from "react-icons/ri";
 import { IoSaveOutline } from "react-icons/io5";
 import { MdDeleteOutline } from "react-icons/md";
+import {
+  FiAlignLeft,
+  FiImage,
+  FiLayout,
+  FiLink,
+  FiSquare,
+  FiType,
+} from "react-icons/fi";
+
+const emailFieldIcons = {
+  heading: <FiType size={15} />,
+  paragraph: <FiAlignLeft size={15} />,
+  button: <FiSquare size={15} />,
+  link: <FiLink size={15} />,
+  footer: <FiLayout size={15} />,
+  image: <FiImage size={15} />,
+};
 
 const EmailTemplate = () => {
   const dispatch = useDispatch();
@@ -233,69 +250,72 @@ const EmailTemplate = () => {
   }, []);
 
   return (
-    <div className="email-template-create-sec p-4">
-      <Row>
-        <Col lg={2} md={2} sm={12} xs={12}>
-          <div className="publish-btn-sec">
-            <button
-              className="w-100"
-              onClick={() => {
-                router.push("/page-list");
+    <div className="email-template-create-sec px-4 pb-4">
+      <div className="builder-topbar">
+        <Row className="align-items-center g-2">
+          <Col lg={2} md={2} sm={12} xs={12}>
+            <div className="publish-btn-sec">
+              <button
+                className="w-100"
+                onClick={() => {
+                  router.push("/page-list");
+                }}
+              >
+                <span>
+                  <IoMdArrowBack size={17} />
+                </span>
+                Go Back
+              </button>
+            </div>
+          </Col>
+          <Col lg={6} md={6} sm={12} xs={12}>
+            <input
+              type="text"
+              className="template-name mb-0"
+              value={templateName || ""}
+              placeholder="Enter Template Name"
+              onChange={(e) => {
+                setTemplateName(e.target.value);
               }}
-            >
-              <span>
-                <IoMdArrowBack size={18} />
-              </span>{" "}
-              Go Back
-            </button>
-          </div>
-        </Col>
-        <Col lg={6} md={6} sm={12} xs={12}>
-          <input
-            type="text"
-            className="template-name mb-4"
-            value={templateName || ""}
-            placeholder="Enter Template Name"
-            onChange={(e) => {
-              setTemplateName(e.target.value);
-            }}
-          />
-        </Col>
-        <Col lg={2} md={2} sm={12} xs={12}>
-          <div className="publish-btn-sec">
-            <button
-              className="w-100"
-              onClick={() => {
-                setTemplatePreview(true);
-              }}
-            >
-              <span>
-                <RiExternalLinkLine size={18} />
-              </span>{" "}
-              Preview
-            </button>
-          </div>
-        </Col>
-        <Col lg={2} md={2} sm={12} xs={12}>
-          <div className="publish-btn-sec">
-            <button
-              className="w-100 mb-4"
-              disabled={emailComponents?.length && templateName ? false : true}
-              onClick={() => {
-                if (emailComponents?.length && templateName) {
-                  saveTemplate(params.id !== "create");
-                }
-              }}
-            >
-              <span>
-                {" "}
-                <IoSaveOutline size={17} />{" "}
-              </span>{" "}
-              Publish Template
-            </button>
-          </div>
-        </Col>
+            />
+          </Col>
+          <Col lg={2} md={2} sm={12} xs={12}>
+            <div className="publish-btn-sec">
+              <button
+                className="w-100"
+                onClick={() => {
+                  setTemplatePreview(true);
+                }}
+              >
+                <span>
+                  <RiExternalLinkLine size={17} />
+                </span>
+                Preview
+              </button>
+            </div>
+          </Col>
+          <Col lg={2} md={2} sm={12} xs={12}>
+            <div className="publish-btn-sec">
+              <button
+                className="w-100 primary-studio-btn"
+                disabled={emailComponents?.length && templateName ? false : true}
+                onClick={() => {
+                  if (emailComponents?.length && templateName) {
+                    saveTemplate(params.id !== "create");
+                  }
+                }}
+              >
+                <span>
+                  <IoSaveOutline size={16} />
+                </span>
+                Publish Template
+              </button>
+            </div>
+          </Col>
+        </Row>
+      </div>
 
+      <Row className="g-3">
         <Col lg={3} md={3} sm={12} xs={12}>
           <CustomizeField
             currentField={currentField}
@@ -309,15 +329,18 @@ const EmailTemplate = () => {
         <Col lg={7} md={7} sm={12} xs={12}>
           <div className="email-content-layout">
             {emailComponents?.length == 0 ? (
-              <div className="pt-4 pb-2 text-center">
+              <div className="empty-canvas-card">
                 <Image
                   src={emptyImg}
-                  height={130}
-                  width={130}
+                  height={115}
+                  width={115}
                   alt="menu-empty"
                 />
-                <div className="no-menus-txt fs-5 text-dark">
-                  Click on elements to add...
+                <h6 className="mt-3 mb-1 fw-bold text-dark">
+                  Start your email template
+                </h6>
+                <div className="no-menus-txt">
+                  Click any block on the right panel to add it here.
                 </div>
               </div>
             ) : (
@@ -327,6 +350,9 @@ const EmailTemplate = () => {
         </Col>
         <Col lg={2} md={2} sm={12} xs={12}>
           <div className="email-add-btn-sec">
+            <div className="field-palette-header">
+              <span className="field-palette-title">Email Blocks</span>
+            </div>
             {emailComponentData?.map((ele, i) => {
               return (
                 <Button
@@ -334,7 +360,10 @@ const EmailTemplate = () => {
                   className="field-option"
                   onClick={() => addFields(ele)}
                 >
-                  {ele?.label}
+                  <span className="field-option-icon">
+                    {emailFieldIcons[ele?.type] || <FiLayout size={15} />}
+                  </span>
+                  <span>{ele?.label}</span>
                 </Button>
               );
             })}
