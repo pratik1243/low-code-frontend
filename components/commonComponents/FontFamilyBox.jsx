@@ -86,7 +86,7 @@ const FontFamilyBox = () => {
         {loader ? (
           <div className="text-center mt-5 mb-5">
             <Spinner animation="border" variant="primary" />
-            <h5 className="mt-2">Please wait loading fonts...</h5>
+            <h5 className="mt-2 loading-txt">Please wait loading fonts...</h5>
           </div>
         ) : fonts.length > 0 ? (
           <>

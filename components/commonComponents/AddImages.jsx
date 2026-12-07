@@ -132,7 +132,7 @@ const AddImages = ({ isNavSetting = null, isEmailTemplate = null }) => {
       {loader ? (
         <div className="text-center my-5 pt-3">
           <Spinner animation="border" variant="primary" />
-          <h5 className="mt-2">Please wait loading images...</h5>
+          <h5 className="mt-2 loading-txt">Please wait loading images...</h5>
         </div>
       ) : uploadedImages.length > 0 ? (
         <div className="uploaded-images-sec">

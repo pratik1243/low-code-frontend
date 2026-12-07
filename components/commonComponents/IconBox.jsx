@@ -102,7 +102,7 @@ const IconBox = ({
         {loader ? (
           <div className="text-center mt-5 mb-5">
             <Spinner animation="border" variant="primary" />
-            <h5 className="mt-2">Please wait loading icons...</h5>
+            <h5 className="mt-2 loading-txt">Please wait loading icons...</h5>
           </div>
         ) : icons.length > 0 ? (
           <IconGrid setIconType={setIconType} filteredIcons={icons} />

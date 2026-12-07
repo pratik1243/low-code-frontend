@@ -1,6 +1,6 @@
 :root {
   --white-color: #ffffff;
-  --grey-color: #d8dbdf;
+  --grey-color: #cfd1d4;
   --primary-color: #0d9488;
   --primary-hover: #0f766e;
   --primary-soft: rgba(13, 148, 136, 0.08);
@@ -83,6 +83,7 @@ input {
   max-height: calc(100vh - 110px);
   overflow: hidden auto;
   box-shadow: var(--shadow-sm);
+  scrollbar-width: none;
 }
 
 .field-palette-header {
@@ -251,7 +252,7 @@ input {
 }
 
 .main-content-sec .element-column.selected-card {
-  border-width: 2px !important;
+  border-width: 1.7px !important;
   border-color: #f59e0b !important;
   /* box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); */
 }
@@ -305,6 +306,7 @@ input {
   min-height: calc(100vh - 110px);
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: none;
 }
 
 .cards-chip-sec {
@@ -392,6 +394,10 @@ input {
 
 .field-customize-sec .customize-prop-sec .css-19bb58m {
   padding: 0px !important;
+}
+
+div[role="listbox"] div[role="option"] {
+  font-size: 14.4px !important;
 }
 
 .customize-email-template .customize-prop-sec .customize-input,
@@ -1643,12 +1649,18 @@ hr {
 .login-sec .text-sec a {
   text-decoration: none;
   color: var(--primary-color);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .login-sec .text-sec a:hover {
   color: var(--primary-hover);
   text-decoration: underline;
+}
+
+.loading-txt {
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  margin-top: 21px !important;
 }
 
 .logo-sec {
@@ -1764,7 +1776,7 @@ hr {
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 15px;
   padding: 11px 16px !important;
   box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
@@ -2007,6 +2019,7 @@ hr {
   border: 1px solid transparent;
   font-size: 14px;
   word-break: break-all;
+  border-radius: 9px;
 }
 
 .icon-radio-btn {
@@ -3647,6 +3660,10 @@ hr {
   border: 1px solid var(--grey-color) !important;
   box-shadow: var(--shadow-lg) !important;
   overflow: hidden;
+}
+
+.preview-modal-section .modal-content {
+  border-radius: 0 !important;
 }
 
 .modal-header {

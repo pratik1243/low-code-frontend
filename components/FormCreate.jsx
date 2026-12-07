@@ -262,7 +262,7 @@ const FormCreate = () => {
 
   const isPageItem = pageData?.page_item || data?.page_item;
   const notPageItem = !pageData?.page_item || !data?.page_item;
-  const publishedLink = `http://localhost:3000/web-page/${data?.page_route}`;
+  const publishedLink = `https://low-code-frontend-pi.vercel.app/web-page/${data?.page_route}`;
 
   return (
     <div className="mx-4 mt-4 element-create-sec">
@@ -365,7 +365,7 @@ const FormCreate = () => {
                       boxShadow: state.isFocused
                         ? "0 0 0 3px rgba(13, 148, 136, 0.2)"
                         : "none",
-                      fontSize: "13.5px",
+                      fontSize: "12px",
                       "&:hover": {
                         borderColor: "#0d9488",
                       },
