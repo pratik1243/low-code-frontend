@@ -45,30 +45,19 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
       </Modal.Header>
       <Modal.Body className="p-4">
         <div className="page-create-sec">
-          <div className="mb-3">
-            <label>
-              Page Name <span className="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              name="page_name"
-              placeholder="Enter page name"
-              onChange={(e) => formChange(e)}
-            />
-          </div>
-          {!formData.page_item && (
-            <Row className="g-3 mt-1">
-              <Col md={6}>
-                <label>
-                  Base Page Route <span className="text-danger">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="base_page_link"
-                  placeholder="Enter base route"
-                  onChange={(e) => formChange(e)}
-                />
-              </Col>
+          <Row className="g-3">
+            <Col md={formData.page_item ? 12 : 6}>
+              <label>
+                Page Name <span className="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                name="page_name"
+                placeholder="Enter page name"
+                onChange={(e) => formChange(e)}
+              />
+            </Col>
+            {!formData.page_item && (
               <Col md={6}>
                 <label>
                   Page Route <span className="text-danger">*</span>
@@ -80,10 +69,10 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
                   onChange={(e) => formChange(e)}
                 />
               </Col>
-            </Row>
-          )}
+            )}
+          </Row>
 
-          <div className="mt-3 p-3 rounded-3 border bg-light">
+          <div className="mt-4 p-3 rounded-3 border bg-light">
             <div className="d-flex check-box">
               <input
                 type="checkbox"
@@ -118,12 +107,7 @@ const AddPageSec = ({ formData, setFormData, show, setShow }) => {
           <Button
             variant="primary"
             className="page-create-btn"
-            disabled={
-              formData.page_name &&
-              (formData.base_page_link || formData.page_link)
-                ? false
-                : true
-            }
+            disabled={formData.page_name && formData.page_link ? false : true}
             onClick={onPageCreate}
           >
             Create Page
